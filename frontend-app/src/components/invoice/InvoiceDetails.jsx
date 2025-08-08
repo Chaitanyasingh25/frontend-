@@ -1,10 +1,8 @@
 import {
-  Calendar,
   ChevronLeft,
   ChevronRight,
   Archive as ArchiveIcon,
 } from "lucide-react";
-import { Button } from "@/components/ui/button.jsx";
 import { Summary } from "./Summary.jsx";
 import { InvoiceSpecificsTable } from "./InvoiceSpecificsTable.jsx";
 import { POList } from "./POlist.jsx";
@@ -13,7 +11,13 @@ import { JobList } from "./JobList.jsx";
 import { EmailList } from "./Emaillist.jsx";
 import { PriceTrend } from "./PriceTrend.jsx";
 
-export const InvoiceDetails = ({ invoice, onNext, onPrev, activeTab, onTabChange }) => {
+export const InvoiceDetails = ({
+  invoice,
+  onNext,
+  onPrev,
+  activeTab,
+  onTabChange,
+}) => {
   if (!invoice) {
     return (
       <div className="flex items-center justify-center h-full text-muted-foreground">
@@ -39,10 +43,10 @@ export const InvoiceDetails = ({ invoice, onNext, onPrev, activeTab, onTabChange
 
   const statusStyles = {
     "Manual Review": "bg-yellow-50 text-yellow-800 border-yellow-100",
-    "Processing": "bg-blue-50 text-blue-800 border-blue-100",
-    "Approved": "bg-emerald-50 text-emerald-800 border-emerald-100",
+    Processing: "bg-blue-50 text-blue-800 border-blue-100",
+    Approved: "bg-emerald-50 text-emerald-800 border-emerald-100",
     "AI Approved": "bg-green-50 text-green-800 border-green-100",
-    "Flagged": "bg-red-50 text-red-800 border-red-100",
+    Flagged: "bg-red-50 text-red-800 border-red-100",
   };
 
   const handlePrevTab = () => {
@@ -98,23 +102,19 @@ export const InvoiceDetails = ({ invoice, onNext, onPrev, activeTab, onTabChange
               </span>
             )}
           </div>
-          <div className="flex items-center gap-2">
-            <Button
+          <div className="inline-flex border border-gray-300 rounded-md overflow-hidden">
+            <button
               onClick={handlePrevTab}
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 p-0 border border-gray-300 rounded-md hover:bg-gray-100"
+              className="flex items-center justify-center w-8 h-8 bg-white hover:bg-gray-50 border-r border-gray-300"
             >
               <ChevronLeft className="w-4 h-4 text-gray-700" />
-            </Button>
-            <Button
+            </button>
+            <button
               onClick={handleNextTab}
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 p-0 border border-gray-300 rounded-md hover:bg-gray-100"
+              className="flex items-center justify-center w-8 h-8 bg-white hover:bg-gray-50"
             >
               <ChevronRight className="w-4 h-4 text-gray-700" />
-            </Button>
+            </button>
           </div>
         </div>
 
@@ -159,3 +159,4 @@ export const InvoiceDetails = ({ invoice, onNext, onPrev, activeTab, onTabChange
     </div>
   );
 };
+  
